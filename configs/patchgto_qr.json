@@ -1,0 +1,63 @@
+{
+  "seed": 2025,
+  "name": "patchgto_qr",
+  "save_path": "outputs/patchgto_qr",
+  "device": "cuda",
+  "dataset": {
+    "data_path": "data/full",
+    "train": {
+      "batchsize": 4,
+      "shuffle": true,
+      "num_workers": 0,
+      "N_target": 100000,
+      "E_target": 300000,
+      "adj_num": 50,
+      "sample_times": 1
+    },
+    "test": {
+      "batchsize": 1,
+      "shuffle": false,
+      "num_workers": 0,
+      "N_target": 100000,
+      "E_target": 300000,
+      "adj_num": 50,
+      "sample": false
+    },
+    "monitor_split": "train"
+  },
+  "model": {
+    "name": "PatchGTO",
+    "if_init": true,
+    "N_block": 4,
+    "state_size": 3,
+    "state_embedding_dim": 128,
+    "att_embedding_dim": 128,
+    "n_head": 4,
+    "n_token": 64,
+    "patch_shape": [
+      5,
+      5,
+      5
+    ],
+    "max_patch_tokens": 512
+  },
+  "train": {
+    "if_multi_gpu": false,
+    "epoch": 150,
+    "lr": 0.0005,
+    "eta_min": 1e-07,
+    "loss_flag": "pinball_loss",
+    "if_rescale": true,
+    "info": {
+      "v_mean": [
+        -91.743481
+      ],
+      "v_std": [
+        124.643506
+      ]
+    },
+    "alpha": 0.05
+  },
+  "if_save": true,
+  "interval_alpha": 0.05
+}

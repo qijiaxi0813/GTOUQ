@@ -1,0 +1,8 @@
+# Install PyTorch and its matching torch-scatter wheel first; see README.
+numpy==1.26.3
+einops==0.8.1
+pyvista==0.46.4
+vtk==9.5.2
+scikit-learn==1.6.1
+tensorboardX==2.6.2.2
+tqdm==4.67.1
