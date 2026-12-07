@@ -8,13 +8,29 @@ Code accompanying the manuscript:
 
 - **2026-11-05:** A revised manuscript was submitted to *Theoretical and Applied Mechanics Letters (TAML)*. The manuscript is currently under review.
 
-## Overview
+## Highlights
 
-GTOUQ combines graph Transformer operators, quantile-based uncertainty modeling,
-and conformal calibration for vehicle surface pressure prediction. This repository
-provides the original Patch-GTO and AeroGTO implementations with IQN and QR heads,
-Global / Block / Hybrid calibration, and three real data examples for review.
-Other UQ methods discussed in the manuscript are listed in the references.
+- An uncertainty-aware 3D graph transformer framework, GTOUQ, is developed.
+- Proposed global–local hybrid conformal prediction calibrates spatially heterogeneous errors.
+- GTOUQ achieves high pressure prediction accuracy (R² = 0.9576) with near-nominal coverage.
+- Frozen-backbone transfer restores coverage with 10% labeled target vehicles.
+
+### Method framework
+
+<p align="center">
+  <img src="assets/main_framework.png" alt="GTOUQ pipeline: geometry graph, PatchGTO with IQN heads, conformal calibration, and calibrated output" width="100%">
+</p>
+
+<p align="center"><em>GTOUQ framework illustrated with the PatchGTO-IQN model and global, local block, and hybrid conformal calibration.</em></p>
+
+The illustrated pipeline encodes the vehicle surface as a graph, predicts pressure
+quantiles with PatchGTO-IQN, and calibrates the resulting intervals. The lower-left
+panel shows the physics-dual attention mechanism used by the backbone.
+
+Patch-Solver and the related PatchGTO implementation are available in the
+[Transformer-based neural operators for 3D wind field prediction repository](https://github.com/ZjuMachine/Transformer-based-Neural-Operators-for-3D-Wind-Field-Prediction-over-Complex-Mountainous-Terrain).
+
+### Repository structure
 
 ```text
 variants/       Patch-GTO and AeroGTO training and inference code
@@ -22,6 +38,7 @@ conformal/      Global, Block and Hybrid calibration
 configs/        Full-data and demonstration configurations
 data/          Example VTK files and vehicle split lists
 scripts/        End-to-end demonstration script
+assets/         Method framework figure
 ```
 
 ## Quick Start
@@ -92,6 +109,7 @@ a different target interval requires changing its training `alpha` and retrainin
 
 ## References
 
+- Patch-Solver and PatchGTO: *Transformer-based Neural Operators for 3D Wind Field Prediction over Complex Mountainous Terrain.* [Code](https://github.com/ZjuMachine/Transformer-based-Neural-Operators-for-3D-Wind-Field-Prediction-over-Complex-Mountainous-Terrain) · [Preprint](https://arxiv.org/abs/2605.25679).
 - AeroGTO: Liu et al. *AeroGTO: An Efficient Graph-Transformer Operator for Learning Large-Scale Aerodynamics of 3D Vehicle Geometries.* AAAI, 2025. [Paper](https://doi.org/10.1609/aaai.v39i18.34083).
 - IQN: Dabney et al. *Implicit Quantile Networks for Distributional Reinforcement Learning.* ICML, 2018. [Paper](https://arxiv.org/abs/1806.06923).
 - QR: Koenker and Bassett. *Regression Quantiles.* Econometrica, 1978.
