@@ -22,7 +22,7 @@ Accurate aerodynamic field prediction over complex three-dimensional geometries 
 ## Method Framework
 
 <p align="center">
-  <img src="assets/main_framework.png" alt="GTOUQ pipeline: geometry graph, PatchGTO with IQN heads, conformal calibration, and calibrated output" width="100%">
+  <a href="assets/main_framework.pdf"><img src="assets/main_framework.png" alt="GTOUQ pipeline: geometry graph, PatchGTO with IQN heads, conformal calibration, and calibrated output" width="100%"></a>
 </p>
 
 <p align="center"><em>GTOUQ framework illustrated with the PatchGTO-IQN model and global, local block, and hybrid conformal calibration.</em></p>
